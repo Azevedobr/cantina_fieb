@@ -127,12 +127,12 @@ const TelaInicial = () => {
             
             <div className="hero-stats">
               <div className="stat-item">
-                <span className="stat-number">2.5k+</span>
+                <span className="stat-number">50+</span>
                 <span className="stat-label">Pedidos hoje</span>
               </div>
               <div className="stat-item">
-                <span className="stat-number">4.9★</span>
-                <span className="stat-label">Avaliação</span>
+                <span className="stat-number">100%</span>
+                <span className="stat-label">Gratuito</span>
               </div>
               <div className="stat-item">
                 <span className="stat-number">3min</span>
@@ -209,19 +209,19 @@ const TelaInicial = () => {
             <FeatureCardModern
               icon={<FiShield />}
               title="Pagamento Seguro"
-              description="PIX, cartão ou dinheiro com criptografia de nível bancário"
+              description="PIX, cartão ou dinheiro"
               gradient="from-green-400 to-blue-400"
             />
             <FeatureCardModern
               icon={<FiStar />}
               title="Experiência Premium"
-              description="Interface intuitiva e recomendações personalizadas"
+              description="Interface intuitiva"
               gradient="from-purple-400 to-pink-400"
             />
             <FeatureCardModern
               icon={<FiSmartphone />}
-              title="Mobile First"
-              description="Otimizado para celular com notificações em tempo real"
+              title="Mobile"
+              description="Otimizado para celular"
               gradient="from-blue-400 to-cyan-400"
             />
           </div>

@@ -8,9 +8,9 @@ const Termos = () => {
   return (
     <div className="termos-container">
       <div className="termos-header">
-        <button onClick={() => navigate(-1)} className="back-btn">
-          ← Voltar
-        </button>
+        <div className="aviso-fechar">
+          💡 Após ler os termos, feche esta aba e volte para a tela de criar senha
+        </div>
         <h1>Termos de Serviço</h1>
       </div>
 

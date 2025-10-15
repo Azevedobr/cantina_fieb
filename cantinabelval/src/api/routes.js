@@ -26,6 +26,7 @@ export const API_ROUTES = {
     CHANGE_PASSWORD: (id) => `${API_BASE_URL}/usuario/alterarSenha/${id}`,
     INATIVAR: (id) => `${API_BASE_URL}/usuario/inativar/${id}`,
     REATIVAR: (id) => `${API_BASE_URL}/usuario/reativar/${id}`,
+    DELETE: (id) => `${API_BASE_URL}/usuario/delete/${id}`,
     UPLOAD_AVATAR: (id) => `${API_BASE_URL}/usuario/avatar/${id}`,
   },
 

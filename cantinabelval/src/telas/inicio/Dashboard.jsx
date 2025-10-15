@@ -14,7 +14,7 @@ const Dashboard = () => {
     pedidosHoje: 0,
     vendas: 0,
     alunosAtivos: 0,
-    avaliacaoMedia: 4.8
+    tempoMedio: '3min'
   });
   const [loading, setLoading] = useState(true);
   const [recentOrders, setRecentOrders] = useState([]);
@@ -74,7 +74,7 @@ const Dashboard = () => {
         pedidosHoje: pedidosHoje.length,
         vendas: vendasHoje,
         alunosAtivos: alunosAtivos,
-        avaliacaoMedia: 4.8
+        tempoMedio: '3min'
       });
     } catch (error) {
       console.error('Erro ao carregar estatísticas:', error);
@@ -108,7 +108,7 @@ const Dashboard = () => {
         pedidosHoje: pedidosHoje.length,
         vendas: vendasHoje,
         alunosAtivos: alunosLocaisFallback.length,
-        avaliacaoMedia: 4.8
+        tempoMedio: '3min'
       });
     } finally {
       setLoading(false);
@@ -257,16 +257,16 @@ const Dashboard = () => {
               </div>
             </div>
             
-            <div className="stat-card avaliacao">
+            <div className="stat-card tempo">
               <div className="stat-icon">
-                <FontAwesomeIcon icon={faStar} />
+                <FontAwesomeIcon icon={faClock} />
               </div>
               <div className="stat-content">
-                <div className="stat-number">{stats.avaliacaoMedia}</div>
-                <div className="stat-label">Avaliação Média</div>
+                <div className="stat-number">{stats.tempoMedio}</div>
+                <div className="stat-label">Tempo Médio</div>
                 <div className="stat-trend positive">
-                  <FontAwesomeIcon icon={faArrowUp} />
-                  +0.2
+                  <FontAwesomeIcon icon={faArrowDown} />
+                  -30s
                 </div>
               </div>
             </div>

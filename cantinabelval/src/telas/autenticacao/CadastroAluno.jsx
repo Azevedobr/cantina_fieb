@@ -6,6 +6,7 @@ import { UsuarioService } from '../../services';
 function CadastroAluno() {
   const [step, setStep] = useState(1);
   const [senhaVisivel, setSenhaVisivel] = useState(false);
+  const [confirmaSenhaVisivel, setConfirmaSenhaVisivel] = useState(false);
   const [senha, setSenha] = useState('');
   const [confirmaSenha, setConfirmaSenha] = useState('');
   const [nome, setNome] = useState('');
@@ -18,9 +19,16 @@ function CadastroAluno() {
       alert('Digite seu nome para continuar');
       return;
     }
-    if (step === 2 && !email.trim()) {
-      alert('Digite seu email para continuar');
-      return;
+    if (step === 2) {
+      if (!email.trim()) {
+        alert('Digite seu email para continuar');
+        return;
+      }
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        alert('Digite um email válido');
+        return;
+      }
     }
     if (step < 4) setStep(step + 1);
   };
@@ -130,16 +138,23 @@ function CadastroAluno() {
               </div>
               <div className="input-field">
                 <input
-                  type="password"
+                  type={confirmaSenhaVisivel ? "text" : "password"}
                   placeholder="Confirme sua senha"
                   value={confirmaSenha}
                   onChange={(e) => setConfirmaSenha(e.target.value)}
                 />
+                <button 
+                  type="button" 
+                  className="eye-btn"
+                  onClick={() => setConfirmaSenhaVisivel(!confirmaSenhaVisivel)}
+                >
+                  {confirmaSenhaVisivel ? '🙈' : '👁️'}
+                </button>
               </div>
               <div className="terms-check">
                 <label>
                   <input type="checkbox" required />
-                  <span>Aceito os <Link to="/termos">Termos de Uso</Link></span>
+                  <span>Aceito os <Link to="/termos" target="_blank" rel="noopener noreferrer">Termos de Uso</Link></span>
                 </label>
               </div>
               <div className="step-buttons">

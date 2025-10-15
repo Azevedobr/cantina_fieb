@@ -145,7 +145,7 @@ function EditarPerfil() {
   };
 
   const handleDeleteAccount = async () => {
-    if (window.confirm('⚠️ ATENÇÃO: Tem certeza que deseja excluir sua conta?\n\nEsta ação irá inativar sua conta e você poderá criar uma nova com o mesmo email.')) {
+    if (window.confirm('⚠️ ATENÇÃO: Tem certeza que deseja excluir sua conta?\n\nEsta ação é IRREVERSÍVEL e você NÃO poderá criar uma nova conta com o mesmo email.')) {
       try {
         const usuario = UsuarioService.getCurrentUser();
         if (usuario) {

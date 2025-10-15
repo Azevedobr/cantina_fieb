@@ -180,14 +180,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         ).animate().fadeIn(delay: 300.ms).slideY(begin: 0.3),
         const SizedBox(height: 20),
         CustomTextField(
-          key: ValueKey('email_field_$_isEditing'),
+          key: ValueKey('email_field_readonly'),
           controller: _emailController,
           label: 'E-mail',
-          hint: 'Digite seu e-mail',
+          hint: 'E-mail não pode ser alterado',
           keyboardType: TextInputType.emailAddress,
           prefixIcon: FontAwesomeIcons.envelope,
-          validator: Validators.email,
-          enabled: _isEditing,
+          enabled: false, // Email sempre desabilitado
         ).animate().fadeIn(delay: 400.ms).slideY(begin: 0.3),
         const SizedBox(height: 20),
 
@@ -258,7 +257,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   final success = await ApiService.updateUser(
                     currentUser.id!,
                     _nameController.text,
-                    _emailController.text,
+                    currentUser.email, // Mantém o email original
                   );
                   
                   if (success) {
@@ -266,7 +265,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     final updatedUser = User(
                       id: currentUser.id,
                       nome: _nameController.text,
-                      email: _emailController.text,
+                      email: currentUser.email, // Mantém o email original
                       senha: currentUser.senha,
                       nivelAcesso: currentUser.nivelAcesso,
                       statusUsuario: currentUser.statusUsuario,

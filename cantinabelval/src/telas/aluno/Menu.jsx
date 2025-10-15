@@ -155,9 +155,16 @@ const Menu = () => {
       {/* Header Moderno */}
       <header className="menu-header">
         <div className="header-top">
-          <Link to="/telainicial" className="back-btn-modern">
+          <button onClick={() => {
+            const user = UsuarioService.getCurrentUser();
+            if (user && user.nivelAcesso === 'ADMIN') {
+              navigate('/telainicio');
+            } else {
+              navigate('/telainicial');
+            }
+          }} className="back-btn-modern">
             <FiArrowLeft />
-          </Link>
+          </button>
           <div className="header-title">
             <h1>Menu Digital</h1>
             <p>Escolha seus produtos favoritos</p>

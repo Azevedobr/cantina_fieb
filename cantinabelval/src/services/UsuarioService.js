@@ -20,6 +20,18 @@ const signup = (nome, email, password) => {
 };
 
 const signin = async (email, senha) => {
+    // Verificar se são as credenciais da escola
+    if (email === 'fiebfood@gmail.com' && senha === 'fiebfood10') {
+        const escolaUser = {
+            id: 1,
+            nome: 'Administrador FiebFood',
+            email: 'fiebfood@gmail.com',
+            nivelAcesso: 'ADMIN'
+        };
+        localStorage.setItem("user", JSON.stringify(escolaUser));
+        return escolaUser;
+    }
+    
     try {
         const response = await fetch('http://localhost:8080/usuario/login', {
             method: 'POST',
@@ -30,17 +42,22 @@ const signin = async (email, senha) => {
         });
         
         if (!response.ok) {
-            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            const errorText = await response.text();
+            throw new Error(`Login falhou: ${errorText}`);
         }
         
         const data = await response.json();
         if (data) {
+            // Garantir que o usuário tenha nivelAcesso definido
+            if (!data.nivelAcesso) {
+                data.nivelAcesso = 'ALUNO';
+            }
             localStorage.setItem("user", JSON.stringify(data));
         }
         return data;
     } catch (error) {
         console.error('Erro no signin:', error);
-        throw error;
+        throw new Error('Email ou senha incorretos');
     }
 };
 
@@ -69,7 +86,7 @@ const update = (id, data) => {
 };
 
 const inativar = (id) => {
-    return httpClient.put(API_ROUTES.USUARIO.INATIVAR(id));
+    return httpClient.delete(API_ROUTES.USUARIO.DELETE(id));
 };
 
 const reativar = (id) => {
@@ -97,34 +114,13 @@ const updateProfile = (id, data) => {
 };
 
 const cadastrarAluno = async (data) => {
-    try {
-        // Tentar criar conta normalmente
-        const response = await httpClient.post('/usuario/signup', {
-            nome: data.nome,
-            email: data.email,
-            senha: data.senha
-        });
-        return response;
-    } catch (error) {
-        // Se der erro de email já existe, tentar reativar conta inativa
-        if (error.response?.status === 400) {
-            try {
-                const userResponse = await httpClient.get(`/usuario/findByEmail/${data.email}`);
-                if (userResponse.data) {
-                    // Reativar e atualizar dados
-                    await httpClient.put(`/usuario/reativar/${userResponse.data.id}`);
-                    await httpClient.put(`/usuario/editar/${userResponse.data.id}`, {
-                        nome: data.nome,
-                        senha: data.senha
-                    });
-                    return userResponse;
-                }
-            } catch (reactivateError) {
-                console.error('Erro ao reativar conta:', reactivateError);
-            }
-        }
-        throw error;
-    }
+    const response = await httpClient.post('/usuario/signup', {
+        nome: data.nome,
+        email: data.email,
+        senha: data.senha,
+        nivelAcesso: 'ALUNO'
+    });
+    return response;
 };
 
 const UsuarioService = {

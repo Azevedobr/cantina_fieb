@@ -51,8 +51,12 @@ const PaginaInicial = () => {
                 <span className="stat-label">Pedidos/Mês</span>
               </div>
               <div className="stat">
-                <span className="stat-number">98%</span>
-                <span className="stat-label">Satisfação</span>
+                <span className="stat-number">100%</span>
+                <span className="stat-label">Gratuito</span>
+              </div>
+              <div className="stat">
+                <span className="stat-number">3min</span>
+                <span className="stat-label">Entrega</span>
               </div>
             </div>
             <div className="hero-actions">
@@ -92,14 +96,14 @@ const PaginaInicial = () => {
             <div className="feature-icon">📊</div>
             <h3 className="feature-title">Controle de Vendas</h3>
             <p className="feature-description">
-              Dashboards completos com vendas, produtos mais vendidos e análises
+              Dashboards completos com vendas e análises
             </p>
           </div>
           <div className="feature-card">
             <div className="feature-icon">📦</div>
             <h3 className="feature-title">Gestão de Produtos</h3>
             <p className="feature-description">
-              Controle automático de produtos, alertas de estoque baixo
+              Controle automático de produtos, e edição de produtos
             </p>
           </div>
           <div className="feature-card">
@@ -113,7 +117,7 @@ const PaginaInicial = () => {
             <div className="feature-icon">📱</div>
             <h3 className="feature-title">App Mobile</h3>
             <p className="feature-description">
-              Acesso completo pelo celular para gestores e estudantes
+              Acesso completo pelo celular para estudantes
             </p>
           </div>
         </div>
@@ -262,7 +266,7 @@ const PaginaInicial = () => {
                 <div className="step-icon">🚀</div>
                 <div className="step-glow"></div>
               </div>
-              <h3 className="step-title">Pagamento Instantâneo</h3>
+              <h3 className="step-title">Reserve seu pedido</h3>
               <p className="step-description">Pague com segurança total usando PIX, cartão ou dinheiro na retirada</p>
               <div className="step-features">
                 <span className="feature-tag">🔒 100% Seguro</span>
